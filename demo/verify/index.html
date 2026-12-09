@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Liquid Glass · verification</title>
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #1f1f1f; }
+      .line { position: absolute; top: 0; width: 2px; height: 100%; }
+      liquid-glass.bar { --lg-radius: 36px; position: absolute; left: 200px; top: 100px; width: 400px; height: 160px; }
+      liquid-glass.circle { --lg-radius: 50%; position: absolute; left: 660px; top: 100px; width: 160px; height: 160px; }
+      liquid-glass.pill { --lg-radius: 999px; position: absolute; left: 200px; top: 320px; width: 320px; height: 60px; --lg-bezel: 26px; --lg-thickness: 18px; }
+    </style>
+  </head>
+  <body>
+    <!-- unfiltered reference copies at both ends: a wide baseline calibrates the screenshot -->
+    <div class="line" style="left: 150px; background: #00ff00"></div>
+    <div class="line" style="left: 160px; background: #ff0000"></div>
+    <div class="line" style="left: 170px; background: #ff00ff"></div>
+    <div class="line" style="left: 850px; background: #00ff00"></div>
+    <div class="line" style="left: 860px; background: #ff0000"></div>
+    <div class="line" style="left: 870px; background: #ff00ff"></div>
+
+    <!-- under the 400x160 bar: 16 px in from the left rim, flat centre, then mirrored on the right -->
+    <div class="line" style="left: 216px; background: #00ff00"></div>
+    <div class="line" style="left: 300px; background: #00ff00"></div>
+    <div class="line" style="left: 400px; background: #ff0000"></div>
+    <div class="line" style="left: 500px; background: #ff00ff"></div>
+    <div class="line" style="left: 584px; background: #ff00ff"></div>
+
+    <!-- a cross through the circle -->
+    <div class="line" style="left: 740px; background: #ff0000"></div>
+    <div style="position: absolute; top: 180px; left: 640px; width: 200px; height: 2px; background: #ff0000"></div>
+
+    <!-- through the pill: the centre, and 16 px in from each end -->
+    <div class="line" style="left: 360px; background: #ff0000"></div>
+    <div class="line" style="left: 504px; background: #ff00ff"></div>
+
+    <liquid-glass class="bar"></liquid-glass>
+    <liquid-glass class="circle"></liquid-glass>
+    <liquid-glass class="pill"></liquid-glass>
+    <script type="module" src="./verify.ts"></script>
+  </body>
+</html>

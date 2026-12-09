@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Liquid Glass · 中性点校准</title>
+    <style>
+      html, body { margin: 0; min-height: 100%; background: #1f1f1f; color: #e8e8ec; font: 14px/1.6 ui-sans-serif, system-ui, -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+      main { max-width: 760px; margin: 0 auto; padding: 32px 24px 64px; }
+      h1 { margin: 0 0 8px; font-size: 20px; }
+      p { margin: 0 0 12px; opacity: 0.8; }
+      code { padding: 1px 6px; border-radius: 6px; background: #ffffff1f; font-size: 13px; }
+      .board { position: relative; margin-top: 24px; }
+      .reference { position: absolute; top: 0; bottom: 0; left: 400px; width: 2px; background: #ff3b30; }
+      .row { position: relative; display: flex; align-items: center; height: 30px; margin-bottom: 6px; }
+      .row span { position: absolute; left: 0; width: 170px; text-align: right; padding-right: 20px; font-variant-numeric: tabular-nums; opacity: 0.7; }
+      .row div { position: absolute; left: 200px; width: 400px; height: 100%; outline: 1px solid #ffffff24; }
+      .note { display: none; }
+      body.unsupported .board { display: none; }
+      body.unsupported .note { display: block; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>找出你这台显示器的中性点</h1>
+      <p>
+        每一行都是一块把背景横移的玻璃，位移由位移图的一个通道值 <code>R</code> 决定。按规范，<code>R = 127.5</code>
+        应当意味着纹丝不动；但 Chromium 的合成器会让滤镜颜色经过显示器的色彩配置，真实的中性点可能落在别处。
+      </p>
+      <p>
+        从上往下看那条红线：<b>哪一行里红线穿过方框时没有错位</b>，那个 <code>R</code> 就是你的中性点。
+        找到后在项目里设置 <code>--lg-neutral</code>（或 <code>neutral</code> 选项）。
+      </p>
+      <p class="note">这个页面依赖 SVG <code>backdrop-filter</code>，只有 Chromium 内核的浏览器能显示。</p>
+      <div class="board">
+        <div class="reference"></div>
+      </div>
+    </main>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs id="defs"></defs></svg>
+    <script type="module" src="./calibrate.js"></script>
+  </body>
+</html>

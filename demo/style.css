@@ -1,0 +1,390 @@
+:root {
+  /* Theme: every glass piece reads these unless it sets its own. */
+  --lg-bezel: 36px;
+  --lg-thickness: 24px;
+  --lg-ior: 1.5;
+  --lg-refraction: 1;
+  --lg-blur: 2px;
+  --lg-saturation: 1.4;
+  --lg-profile: squircle;
+  --lg-specular: 0.5;
+  --lg-specular-angle: -60deg;
+  --lg-neutral: 127.5;
+  --lg-mode: auto;
+
+  color-scheme: dark;
+  font-family: ui-sans-serif, system-ui, -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 352px;
+  overflow: hidden;
+  background: #101018;
+  color: #f5f5f7;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- backdrop: high contrast, so bending is easy to see ---------- */
+
+.stage {
+  position: relative;
+  overflow: hidden;
+}
+
+.blobs {
+  position: absolute;
+  inset: -25%;
+  background:
+    radial-gradient(42% 52% at 20% 24%, #ff6b4a 0, transparent 70%),
+    radial-gradient(38% 48% at 80% 20%, #ffd25f 0, transparent 70%),
+    radial-gradient(52% 58% at 78% 82%, #18c99a 0, transparent 70%),
+    radial-gradient(46% 52% at 22% 80%, #3fa2ff 0, transparent 70%),
+    #2a1b4a;
+  filter: saturate(1.2);
+}
+
+body.drift .blobs {
+  animation: drift 16s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  to {
+    transform: translate3d(7%, -6%, 0) scale(1.18) rotate(10deg);
+  }
+}
+
+.grid,
+.stripes {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.4s;
+}
+
+.grid {
+  background-image:
+    linear-gradient(#ffffff42 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff42 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: center;
+}
+
+.stripes {
+  background: repeating-linear-gradient(115deg, #ffffff38 0 2px, transparent 2px 26px);
+}
+
+body:not(.grid) .grid,
+body:not(.stripes) .stripes {
+  opacity: 0;
+}
+
+.word {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  font-size: clamp(120px, 21vw, 360px);
+  font-weight: 900;
+  line-height: 0.82;
+  letter-spacing: -0.045em;
+  text-align: center;
+  color: transparent;
+  -webkit-text-stroke: 2px #ffffff59;
+  user-select: none;
+}
+
+/* ---------- the pieces ---------- */
+
+.pieces {
+  position: relative;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  padding: 48px;
+  color: #fff;
+}
+
+.dock svg,
+.search svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dock {
+  display: flex;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 999px;
+}
+
+.dock .icon {
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.dock .icon:hover {
+  background: #ffffff2e;
+}
+
+.card {
+  --lg-radius: 28px;
+  width: 292px;
+  padding: 14px;
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: 14px;
+  align-items: center;
+}
+
+.cover {
+  width: 84px;
+  height: 84px;
+  border-radius: 16px;
+  background: conic-gradient(from 210deg, #ff6b4a, #ffd25f, #18c99a, #3fa2ff, #ff6b4a);
+}
+
+.meta strong {
+  display: block;
+  font-size: 17px;
+}
+
+.meta span {
+  font-size: 13px;
+  opacity: 0.75;
+}
+
+.track {
+  height: 4px;
+  margin-top: 10px;
+  border-radius: 2px;
+  background: #ffffff40;
+  overflow: hidden;
+}
+
+.track i {
+  display: block;
+  width: 46%;
+  height: 100%;
+  border-radius: inherit;
+  background: #fff;
+}
+
+.pieces .fab {
+  --lg-radius: 50%;
+  width: 88px;
+  height: 88px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  cursor: pointer;
+}
+
+.fab svg {
+  width: 30px;
+  height: 30px;
+  fill: currentColor;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font-size: 15px;
+}
+
+.switch {
+  --lg-radius: 999px;
+  --lg-bezel: 14px;
+  --lg-thickness: 12px;
+  width: 92px;
+  height: 52px;
+  padding: 5px;
+  cursor: pointer;
+}
+
+.switch .knob {
+  display: block;
+  width: 42px;
+  height: 42px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 8px #0007;
+  transition: transform 0.25s;
+}
+
+.switch[aria-checked="false"] .knob {
+  transform: translateX(-40px);
+}
+
+.switch:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+/* ---------- control panel (it is glass too) ---------- */
+
+.panel {
+  --lg-radius: 28px;
+  --lg-bezel: 30px;
+  --lg-blur: 22px;
+  --lg-specular: 0.35;
+  min-height: 0;
+  margin: 16px;
+  padding: 22px 20px;
+  overflow-y: auto;
+  background: #0b0d14b0;
+  font-size: 13px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 18px;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  margin: 20px 0 10px;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.5;
+}
+
+.status {
+  margin: 6px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  opacity: 0.65;
+}
+
+label {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 8px;
+  margin-bottom: 12px;
+}
+
+label > span {
+  grid-column: 1;
+}
+
+output {
+  grid-column: 2;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.7;
+}
+
+code {
+  font-size: 11px;
+  opacity: 0.5;
+}
+
+input[type="range"] {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin: 2px 0 0;
+  accent-color: #fff;
+}
+
+select {
+  grid-column: 1 / -1;
+  padding: 8px 10px;
+  border: 1px solid #ffffff24;
+  border-radius: 10px;
+  background: #ffffff14;
+  color: inherit;
+  font: inherit;
+}
+
+.hint {
+  margin: 4px 0 12px;
+  line-height: 1.55;
+  opacity: 0.6;
+}
+
+.toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.toggles button {
+  padding: 6px 12px;
+  border: 1px solid #ffffff24;
+  border-radius: 999px;
+  background: #ffffff14;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.toggles button[aria-pressed="true"] {
+  background: #fff;
+  color: #111;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.pair figure {
+  margin: 0;
+}
+
+.pair img {
+  display: block;
+  width: 100%;
+  border-radius: 10px;
+  background: repeating-conic-gradient(#555 0 25%, #2a2a2a 0 50%) 0 0 / 12px 12px;
+}
+
+figcaption {
+  margin-top: 6px;
+  font-size: 11px;
+  opacity: 0.55;
+}
+
+@media (max-width: 880px) {
+  body {
+    grid-template-columns: 1fr;
+    grid-template-rows: 62vh auto;
+    overflow: auto;
+  }
+
+  .panel {
+    overflow: visible;
+  }
+}

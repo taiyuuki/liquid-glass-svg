@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Liquid Glass · SVG 位移图方案</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="stage">
+      <div class="backdrop">
+        <div class="blobs"></div>
+        <div class="stripes"></div>
+        <div class="grid"></div>
+        <div class="word" aria-hidden="true">LIQUID<br />GLASS</div>
+      </div>
+
+      <div class="pieces">
+        <!-- 1) 声明式：一个属性 -->
+        <nav class="dock" data-liquid-glass aria-label="示例导航">
+          <button class="icon" aria-label="首页">
+            <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21H3z" /></svg>
+          </button>
+          <button class="icon" aria-label="搜索">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 5 5" /></svg>
+          </button>
+          <button class="icon" aria-label="收藏">
+            <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.4-7 10-7 10z" /></svg>
+          </button>
+          <button class="icon" aria-label="通知">
+            <svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0" /></svg>
+          </button>
+          <button class="icon" aria-label="我的">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" /></svg>
+          </button>
+        </nav>
+
+        <!-- 2) Web Component：属性即选项 -->
+        <liquid-glass class="card">
+          <div class="cover"></div>
+          <div class="meta">
+            <strong>Midnight Signal</strong>
+            <span>Liquid Trio</span>
+            <div class="track"><i></i></div>
+          </div>
+        </liquid-glass>
+
+        <liquid-glass class="fab" inline aria-label="播放">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+        </liquid-glass>
+
+        <!-- 3) 命令式：见 main.ts -->
+        <div class="search" id="search">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 5 5" /></svg>
+          <span>搜索</span>
+        </div>
+
+        <!-- 凹陷轮廓：外凸内凹，适合开关 -->
+        <liquid-glass class="switch" profile="lip" specular=".7" role="switch" aria-checked="true" tabindex="0">
+          <span class="knob"></span>
+        </liquid-glass>
+      </div>
+    </main>
+
+    <aside class="panel" data-liquid-glass>
+      <header>
+        <h1>Liquid Glass</h1>
+        <p class="status" id="status"></p>
+      </header>
+
+      <section class="controls" id="controls">
+        <label><span>边框宽度 <code>bezel</code></span><output></output><input type="range" name="bezel" min="0" max="80" value="36" /></label>
+        <label><span>玻璃厚度 <code>thickness</code></span><output></output><input type="range" name="thickness" min="0" max="80" value="24" /></label>
+        <label><span>折射率 <code>ior</code></span><output></output><input type="range" name="ior" min="1" max="2.5" step="0.01" value="1.5" /></label>
+        <label><span>折射强度 <code>refraction</code></span><output></output><input type="range" name="refraction" min="0" max="2" step="0.01" value="1" /></label>
+        <label><span>模糊 <code>blur</code></span><output></output><input type="range" name="blur" min="0" max="14" value="2" /></label>
+        <label><span>饱和度 <code>saturation</code></span><output></output><input type="range" name="saturation" min="0" max="3" step="0.1" value="1.4" /></label>
+        <label class="select">
+          <span>轮廓 <code>profile</code></span>
+          <select name="profile">
+            <option value="squircle" selected>squircle（Apple 同款）</option>
+            <option value="circle">circle（球面）</option>
+            <option value="concave">concave（凹面）</option>
+            <option value="lip">lip（边缘凸起）</option>
+          </select>
+        </label>
+
+        <h2>高光</h2>
+        <label><span>强度 <code>specular</code></span><output></output><input type="range" name="specular" min="0" max="1" step="0.01" value="0.5" /></label>
+        <label><span>光源角度 <code>specular-angle</code></span><output></output><input type="range" name="specular-angle" min="-180" max="180" value="-60" /></label>
+        <label><span>暗边 <code>specular-shadow</code></span><output></output><input type="range" name="specular-shadow" min="0" max="1" step="0.01" value="0.28" /></label>
+
+        <h2>环境</h2>
+        <label class="select">
+          <span>渲染模式 <code>mode</code></span>
+          <select name="mode">
+            <option value="auto" selected>auto（自动选择）</option>
+            <option value="svg">svg（强制 SVG 折射）</option>
+            <option value="css">css（预览回退效果）</option>
+          </select>
+        </label>
+        <label><span>中性点校准 <code>neutral</code></span><output></output><input type="range" name="neutral" min="110" max="150" step="0.5" value="127.5" /></label>
+        <p class="hint">
+          把开关拨到「网格」，看玻璃平坦中心里的网格线与外面是否错位。错位就把中性点调到对齐为止（规范值 127.5，
+          有些显示器上实测约 137）。
+        </p>
+        <div class="toggles">
+          <button type="button" data-scene="grid" aria-pressed="true">网格</button>
+          <button type="button" data-scene="stripes" aria-pressed="false">条纹</button>
+          <button type="button" data-scene="drift" aria-pressed="false">背景流动</button>
+        </div>
+      </section>
+
+      <section class="maps">
+        <h2>滤镜内部</h2>
+        <div class="pair">
+          <figure><img id="map-displacement" alt="位移图" /><figcaption>位移图（R = X，G = Y）</figcaption></figure>
+          <figure><img id="map-specular" alt="高光遮罩" /><figcaption>轮廓光遮罩（R = 高光，B = 暗边）</figcaption></figure>
+        </div>
+        <p class="status" id="status2"></p>
+      </section>
+    </aside>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
