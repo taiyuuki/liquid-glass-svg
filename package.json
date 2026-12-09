@@ -15,7 +15,9 @@
   },
   "sideEffects": [
     "./dist/auto.js",
-    "./dist/element.js"
+    "./dist/element.js",
+    "./src/auto.ts",
+    "./src/element.ts"
   ],
   "files": [
     "dist"
