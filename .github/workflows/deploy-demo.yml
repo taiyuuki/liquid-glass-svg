@@ -45,9 +45,10 @@ jobs:
       - run: pnpm install --frozen-lockfile
       # GitHub Pages serves the site under /<repo name>/
       - run: pnpm demo:build --base=/${{ github.event.repository.name }}/
+      # The Pages site itself is created once out of band:
+      #   gh api -X POST repos/<owner>/<repo>/pages -f build_type=workflow
+      # (GITHUB_TOKEN cannot create it; see actions/configure-pages README)
       - uses: actions/configure-pages@v5
-        with:
-          enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: demo/dist
