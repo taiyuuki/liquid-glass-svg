@@ -100,8 +100,9 @@ const OFF = /^(?:off|none|false|0)$/i;
 
 type Parse<T> = (raw: string) => T | undefined;
 
+/** A number with its unit dropped: `px` on lengths, `deg` on the light angle. */
 const number: Parse<number> = (raw) => {
-  const n = Number(raw.replace(/px$/i, "").trim());
+  const n = Number(raw.replace(/(?:px|deg)$/i, "").trim());
   return Number.isFinite(n) ? n : undefined;
 };
 const percent = (of: number): Parse<number> => (raw) => {
